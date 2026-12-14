@@ -1,0 +1,36 @@
+run:
+  name: pretrain
+  output_dir: ../runs/pretrain
+  seed: 0
+  device: auto
+
+schedule:
+  mode: step
+  update_interval: 100
+  total_steps: 3000
+
+training:
+  batch_size: 32
+  seq_len: 256
+  learning_rate: 0.001
+  log_every: 250
+
+model:
+  d_model: 128
+  n_layers: 4
+  n_heads: 4
+
+datasets:
+  simplestories:
+    config_path: datasets/simplestories.yaml
+    partitions:
+      easy:
+        func: keypoints
+        params: {points: {0: 0.7, 1000: 0.5, 3000: 0.1}}
+      medium:
+        func: linear
+        params: {intercept: 0.2, slope: 0.0000667}
+      hard:
+        func: exp
+        params: {a: 0.1, b: 0.000536}
+

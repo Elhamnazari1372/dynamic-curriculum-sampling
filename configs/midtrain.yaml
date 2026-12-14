@@ -1,0 +1,37 @@
+run:
+  name: midtrain
+  output_dir: ../runs/midtrain
+  init_from: ../runs/pretrain/model.pt
+  seed: 1
+  device: auto
+
+schedule:
+  mode: loss
+  update_interval: 50
+  total_steps: 1500
+
+training:
+  batch_size: 32
+  seq_len: 256
+  learning_rate: 0.0003
+  log_every: 250
+
+model:
+  d_model: 128
+  n_layers: 4
+  n_heads: 4
+
+datasets:
+  simplestories:
+    config_path: datasets/simplestories.yaml
+    partitions:
+      easy:
+        func: linear
+        params: {slope: 0.5, intercept: -0.5}
+      medium:
+        func: constant
+        params: {value: 0.3}
+      hard:
+        func: linear
+        params: {slope: -0.5, intercept: 1.2}
+
