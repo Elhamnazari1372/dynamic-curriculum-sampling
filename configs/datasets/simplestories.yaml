@@ -1,0 +1,7 @@
+path: ../../data/simplestories-test.parquet
+url: https://huggingface.co/datasets/SimpleStories/SimpleStories/resolve/main/data/test-00000-of-00001.parquet
+text_column: story
+partitions:
+  easy: {column: flesch_kincaid_grade, max: 2.4}
+  medium: {column: flesch_kincaid_grade, min: 2.4, max: 3.6}
+  hard: {column: flesch_kincaid_grade, min: 3.6}
