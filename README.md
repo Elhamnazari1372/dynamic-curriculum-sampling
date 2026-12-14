@@ -85,7 +85,7 @@ All relative paths resolve against the relevant config file. The corresponding c
 
 ## Example results
 
-The included logs and figures come from a prior run of the same supplied configuration: a four-layer, 128-dimensional transformer, batch size 32, sequence length 256. Both stages were run on a single CUDA GPU; the plots illustrate how actual sample proportions follow the intended distributions.
+The experiments use a four-layer, 128-dimensional transformer with a batch size of 32 and sequence length of 256. Both stages run on a single CUDA GPU. The plots compare sampled proportions with the curriculum weights.
 
 | Training phase | Steps | Initial training loss | Final training loss |
 |---|---:|---:|---:|
@@ -116,7 +116,7 @@ configs/               Step-based and loss-based example configurations
 data/README.md          Original dataset download instructions
 examples/              Demonstration logs and figures
 tests/                 Unit and end-to-end tests on synthetic data
-.github/workflows/     CPU continuous integration
+
 ```
 
 ## Tests
@@ -130,3 +130,4 @@ The tests use synthetic data and do not require downloading SimpleStories.
 ## Limitations
 
 The model is intentionally small and designed to validate curriculum sampling. The system currently supports single-process CPU or GPU training and example-weighted sampling. The sampler supports state restoration, but exact end-to-end checkpoint resume (including optimizer state), multi-GPU training, and token-proportional scheduling are not implemented.
+
